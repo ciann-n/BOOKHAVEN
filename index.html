@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="description" content="BOOKHAVEN — discover your next favorite book.">
+  <title>BOOKHAVEN | Find Your Next Favorite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">A little more reading, a lot more inspiration. <span>Welcome to BOOKHAVEN.</span></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Bookhaven home"><span class="brand-mark">B</span><span>BOOKHAVEN</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">Our Story</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="searchToggle" aria-label="Focus search">⌕</button>
+      <button class="cart-button" id="cartToggle">Cart <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">THE BOOKHAVEN EDIT</p>
+        <h1>Stories worth<br><em>staying</em> for.</h1>
+        <p class="hero-description">Find a new perspective, revisit an old favorite, or fall into a story you never expected. Your next chapter starts here.</p>
+        <a class="primary-button" href="#shop">Explore the collection <span>↗</span></a>
+        <div class="hero-note"><span class="note-star">✳</span><span>Thoughtfully picked reads<br><strong>for curious minds.</strong></span></div>
+      </div>
+      <div class="hero-art" aria-label="A curated stack of books">
+        <div class="sun-shape"></div><div class="hero-spark spark-one">✳</div><div class="hero-spark spark-two">✦</div>
+        <div class="book-stack">
+          <div class="hero-book book-back"><span>THE ART OF<br>LOOKING CLOSER</span><small>BOOKHAVEN JOURNAL</small></div>
+          <div class="hero-book book-mid"><span>THE<br>CREATIVE<br>MIND</span><small>VOL. 01</small></div>
+          <div class="hero-book book-front"><span>READ<br>MORE.<br>WONDER<br>MORE.</span><small>THE BOOKHAVEN EDITION</small></div>
+        </div>
+        <div class="art-caption">A good book changes<br>the view from here.</div>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="Store highlights">
+      <div><span>✳</span><p><strong>Curated with care</strong><small>Books worth your time</small></p></div>
+      <div><span>◎</span><p><strong>For every kind of reader</strong><small>From page one to the last</small></p></div>
+      <div><span>↗</span><p><strong>Easy, thoughtful shopping</strong><small>Your next read is a few clicks away</small></p></div>
+    </section>
+
+    <section class="shop-section section-wrap" id="shop">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE BOOKSHELF</p><h2>Find your next <em>favorite.</em></h2></div>
+        <p class="section-intro">A collection of good ideas, unforgettable characters, and fresh perspectives.</p>
+      </div>
+      <div class="shop-tools">
+        <div class="filters" id="categoryFilters"><button class="filter active" data-category="All">All books</button></div>
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search books or authors..." aria-label="Search books or authors"></label>
+      </div>
+      <div class="product-grid" id="productGrid"><div class="loading">Loading the bookshelf...</div></div>
+    </section>
+
+    <section class="quote-band" id="about">
+      <span class="quote-mark">“</span>
+      <p>A book is a door.<br><em>Go see where it leads.</em></p>
+      <span class="quote-credit">A NOTE FROM BOOKHAVEN</span>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark">B</span><span>BOOKHAVEN</span></a>
+    <p>Good books. New perspectives. Your next chapter.</p>
+    <small>© <span id="year"></span> BOOKHAVEN. Student project demonstration store.</small>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-header"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your cart <span id="drawerCount">(0)</span></h2></div><button class="close-button" id="closeCart" aria-label="Close cart">×</button></div>
+    <div class="cart-items" id="cartItems"><div class="empty-cart">Your next favorite is waiting.<br>Explore the bookshelf to get started.</div></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Estimated total</span><strong id="cartTotal">₱0.00</strong></div>
+      <p class="cart-note">Final order total is calculated by our COBOL backend at checkout.</p>
+      <button class="checkout-button" id="checkoutButton">Place order <span>↗</span></button>
+      <p class="checkout-message" id="checkoutMessage" role="status"></p>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="resultBackdrop">
+    <section class="result-modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <button class="close-button modal-close" id="closeResult" aria-label="Close result">×</button>
+      <div class="success-icon">✓</div><p class="eyebrow">ORDER PROCESSED</p><h2 id="resultTitle">Your next chapter is on its way.</h2>
+      <div id="orderResult"></div>
+      <button class="primary-button modal-done" id="doneButton">Continue browsing</button>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
